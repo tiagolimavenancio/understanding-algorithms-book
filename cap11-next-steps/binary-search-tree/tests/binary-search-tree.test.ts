@@ -187,4 +187,32 @@ describe("BinarySearchTree", () => {
     tree.insert(50);
     expect(tree.height()).toBe(1);
   });
+
+  it("should return true for an empty tree", () => {
+    const tree = new BinarySearchTree();
+    expect(tree.isBalanced()).toBe(true);
+  });
+
+  it("should return true for a balanced tree", () => {
+    const tree = new BinarySearchTree();
+    tree.insert(50);
+    tree.insert(30);
+    tree.insert(70);
+    tree.insert(20);
+    tree.insert(80);
+
+    expect(tree.isBalanced()).toBe(true);
+  });
+
+  it("should return false for an unbalanced tree", () => {
+    const tree = new BinarySearchTree();
+
+    tree.insert(50);
+    tree.insert(30);
+    tree.insert(70);
+    tree.insert(20);
+    tree.insert(10);
+
+    expect(tree.isBalanced()).toBe(false);
+  });
 });

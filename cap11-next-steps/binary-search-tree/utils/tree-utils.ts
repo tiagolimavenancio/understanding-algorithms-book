@@ -124,3 +124,18 @@ export function heightNode(current: TreeNode | null): number {
 
   return Math.max(leftHeight, rightHeight) + 1;
 }
+
+export function isBalancedNode(current: TreeNode | null): boolean {
+  if (current === null) {
+    return true;
+  }
+
+  const leftHeight = heightNode(current.left);
+  const rightHeight = heightNode(current.right);
+
+  if (Math.abs(leftHeight - rightHeight) > 1) {
+    return false;
+  }
+
+  return isBalancedNode(current.left) && isBalancedNode(current.right);
+}

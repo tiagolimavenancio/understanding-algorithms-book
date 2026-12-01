@@ -9,6 +9,7 @@ import {
   findMaxNode,
   deleteNode,
   heightNode,
+  isBalancedNode,
 } from "../utils/tree-utils";
 
 export class BinarySearchTree {
@@ -60,5 +61,9 @@ export class BinarySearchTree {
 
   height(): number {
     return heightNode(this.root);
+  }
+
+  isBalanced(): boolean {
+    return isBalancedNode(this.root);
   }
 }
